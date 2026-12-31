@@ -193,7 +193,12 @@ int main(int argc, char **argv) {
         memset(ram, 0, ram_size);
         rv_init(&m, ram, ram_size, uart_tx, NULL);
         const char *err = rv_load_elf(&m, elf, elf_len);
-        if (err) return fail(path, err);
+        if (err) {
+            free(ram);
+            free(elf);
+            free(input);
+            return fail(path, err);
+        }
         m.x[10] = 0; /* a0: hart id, a1: no device tree */
         st = icount ? run_icount(&m, input, in_len, &in_pos, &clock, max_steps - steps)
                     : run_live(&m, &host, max_steps - steps);
