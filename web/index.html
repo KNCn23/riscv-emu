@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>riscv-emu: a computer in your browser</title>
+  <meta name="description" content="A RISC-V computer and its small operating system, both written from scratch in C, running in your browser. Start tasks, crash one, and watch the kernel share the CPU. EN/TR.">
+  <link rel="canonical" href="https://kncn23.github.io/riscv-emu/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="riscv-emu: a computer in your browser">
+  <meta property="og:description" content="A RISC-V computer and its small operating system, both written from scratch in C.">
+  <meta property="og:url" content="https://kncn23.github.io/riscv-emu/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Martian+Mono:wdth,wght@75..100,400..600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2310283a'/><rect x='2' y='4' width='4' height='3' fill='%23ffb52e'/><rect x='6' y='9' width='4' height='3' fill='%236cc3ff'/><rect x='10' y='4' width='4' height='3' fill='%23ffb52e'/></svg>">
+</head>
+<body>
+  <header>
+    <div>
+      <h1 data-t="title"></h1>
+      <p data-t="intro"></p>
+    </div>
+    <nav>
+      <button id="lang" type="button"></button>
+      <a href="https://github.com/KNCn23/riscv-emu" data-t="source"></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="board" aria-labelledby="cpu-title">
+      <div class="board-top">
+        <h2 id="cpu-title" data-t="cpuTitle"></h2>
+        <p data-t="cpuHint"></p>
+        <p id="facts"></p>
+      </div>
+      <div class="lanes">
+        <ol id="lanes"></ol>
+        <canvas id="chart" role="img" data-t-label="chart"></canvas>
+      </div>
+      <p id="what" aria-live="polite"></p>
+    </section>
+
+    <div class="actions" role="group" data-t-label="actions">
+      <button type="button" class="primary" data-run="spin" data-t="spin"></button>
+      <button type="button" data-run="crash" data-t="crash"></button>
+      <button type="button" data-run="kill" data-t="kill"></button>
+      <button type="button" data-run="ps" data-t="ps"></button>
+      <button type="button" data-run="reset" class="quiet" data-t="reset"></button>
+    </div>
+
+    <div class="columns">
+      <section aria-labelledby="term-title">
+        <h2 id="term-title" data-t="termTitle"></h2>
+        <div id="term">
+          <pre id="screen" tabindex="0" role="log" aria-labelledby="term-title"></pre>
+          <textarea id="keys" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" data-t-label="keys"></textarea>
+        </div>
+        <p class="hint" data-t="termHint"></p>
+      </section>
+
+      <section class="inside" aria-labelledby="inside-title">
+        <div class="inside-top">
+          <h2 id="inside-title" data-t="insideTitle"></h2>
+          <div class="controls" role="group" data-t-label="controls">
+            <button type="button" id="pause"></button>
+            <button type="button" id="step" data-t="step"></button>
+            <button type="button" id="trap" data-t="nextTrap"></button>
+          </div>
+        </div>
+        <p id="where"></p>
+        <ol id="code"></ol>
+        <dl id="regs"></dl>
+      </section>
+    </div>
+  </main>
+
+  <footer><p data-t="footer"></p></footer>
+  <noscript><p>This page runs an emulator in your browser and needs JavaScript.</p></noscript>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

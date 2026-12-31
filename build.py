@@ -5,6 +5,7 @@
   build.py kernel   mini-riscv-os
   build.py run      both, then boot the kernel
   build.py test     everything, then all tests
+  build.py web      the browser demo in web/, then its tests (needs Node)
 
 Environment: CC (default: cc, else zig) and CFLAGS for the emulator, RVCC
 (default: zig, from "pip install ziglang") for RISC-V code."""
@@ -89,6 +90,15 @@ def test():
     sh([sys.executable, "tests/test_os.py", emulator(), kernel()])
 
 
+def web():
+    exports = ["elf", "boot", "type", "advance", "step", "next_trap", "info", "output_taken"]
+    sh([*ZIG, "-target", "wasm32-wasi", "-mexec-model=reactor", *WARN, "-O2", "-Wl,--strip-all",
+        *[f"-Wl,--export=demo_{e}" for e in exports], *CORE, "web/wasm.c",
+        "-o", "web/riscv-emu.wasm"])
+    shutil.copy(kernel(), ROOT / "web")
+    sh(["node", "web/test.mjs"])
+
+
 def main():
     command = sys.argv[1] if len(sys.argv) == 2 else ""
     OUT.mkdir(exist_ok=True)
@@ -100,6 +110,8 @@ def main():
         sh([emulator(), kernel()])
     elif command == "test":
         test()
+    elif command == "web":
+        web()
     else:
         sys.exit(__doc__)
 

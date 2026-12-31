@@ -12,6 +12,7 @@ typedef struct { u32 regs[32]; u32 mstatus; } Frame;
 
 typedef enum { TASK_FREE, TASK_READY, TASK_SLEEPING, TASK_WAITING } TaskState;
 
+/* web/wasm.c reads this table from outside and has to know its layout. */
 typedef struct {
     Frame       frame;      /* must stay first: mscratch points here */
     TaskState   state;
