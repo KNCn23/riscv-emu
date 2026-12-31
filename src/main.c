@@ -1,4 +1,7 @@
 /* Command-line host: loads an ELF file and connects the UART to the terminal. */
+#ifndef _WIN32
+#define _DEFAULT_SOURCE /* nanosleep */
+#endif
 #include "rv.h"
 #include "term.h"
 
