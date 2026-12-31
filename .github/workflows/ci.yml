@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    env:
+      CC: ${{ matrix.cc }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: RISC-V compiler
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install ziglang==0.17.1
+      - name: Release build
+        run: /tmp/venv/bin/python build.py test
+      - name: Address and undefined-behaviour sanitizers
+        env:
+          CFLAGS: -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=all
+        run: |
+          /tmp/venv/bin/python build.py test
+          build/fuzz 30000 1000000
