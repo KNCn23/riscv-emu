@@ -1,5 +1,7 @@
 # riscv-emu
 
+**[Try it in your browser](https://kncn23.github.io/riscv-emu/)**: start tasks, crash one, and watch the kernel share the CPU.
+
 A RISC-V computer written from scratch in dependency-free C11, and a small operating system that
 boots on it. The emulator runs RV32IMA in machine mode with a timer and a serial port; the kernel
 has preemptive tasks and an interactive shell.
@@ -41,7 +43,7 @@ and Zicntr, all in machine mode: direct and vectored traps, timer and software i
   exits.
 - **The core knows no operating system.** `cpu.c`, `bus.c` and `elf.c` open no files, read no
   clock and allocate no memory. The host owns the RAM, sets the time and moves the UART's bytes, so
-  the same three files can run in a browser.
+  the same three files run on the command line and in the browser.
 - **Runs can be repeated exactly.** With `--icount` time follows the instruction count instead of
   the wall clock.
 
@@ -88,6 +90,18 @@ python build.py test
 - **Kernel tests** - boot, type into the shell, check what comes back.
 
 Passing these tests is not a proof of conformance to the specification.
+
+## Browser demo
+
+`web/` holds the demo page. `web/wasm.c` is a second host for the same core: it keeps time by counting
+instructions, 10 million per second, and reads the kernel's task table the way a debugger would to
+draw which task had the CPU. The page can also stop the machine, step through single instructions
+and run to the next trap.
+
+```bash
+python build.py web                      # needs Node for the tests
+python -m http.server --directory web    # then open http://localhost:8000
+```
 
 ## Not there yet
 
